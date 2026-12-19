@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.33"]
+build-backend = "hatchling.build"
+
+[project]
+name = "emailauthn"
+version = "0.1.0"
+description = "Python SDK for EmailAuthn: email codes and links, passwords, passkeys, social sign-in, authenticator apps, users, sessions, and groups."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Hypoxia, LLC" }]
+keywords = ["emailauthn", "authentication", "magic-link", "passkeys", "sign-in"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Internet :: WWW/HTTP :: Session",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = [
+  "connectrpc~=0.14.0",
+  "protobuf-py~=0.7.0",
+  "pyjwt[crypto]>=2.15.1,<3",
+  "pyqwest~=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://emailauthn.com"
+Repository = "https://github.com/MicahParks/emailauthn-python"
+Issues = "https://github.com/MicahParks/emailauthn-python/issues"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2.0",
+  "pytest-asyncio>=1.5.0",
+  "ruff>=0.17.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/emailauthn"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/emailauthn", "tests", "README.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "TC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["emailauthn"]

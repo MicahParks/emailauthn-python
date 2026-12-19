@@ -1,0 +1,8 @@
+extend = "../../pyproject.toml"
+builtins = ["access_token", "client", "credential_json"]
+
+[lint]
+select = ["F"]
+
+[format]
+exclude = ["*"]
