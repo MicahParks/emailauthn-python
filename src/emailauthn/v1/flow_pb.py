@@ -830,7 +830,8 @@ class PasswordChangeReason(Enum):
             PASSWORD_CHANGE_REASON_RESET = 1
             ```
         SIGN_UP:
-            The policy collects a password from a new user.
+            The policy collects a password at sign-up. Also asked of a user whose earlier password the
+            first proof of their address removed.
 
             ```proto
             PASSWORD_CHANGE_REASON_SIGN_UP = 2
